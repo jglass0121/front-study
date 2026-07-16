@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-
+import Movie from "../components/Movie";
 function Home() {
     const [loading, setLoading] = useState(true);
     const [movies, setMovies]  = useState([]);
     const getMovies = async () => {
-        const repsonse = await (
-            await fetch('https://yts.mx/api/v2/list_movies.json?minimum_rating=9&sort_by=year')
+        const response = await (
+            await fetch('https://api.sampleapis.com/movies/animation')
         ).json();
-        setMovies(json.data.movies);
+        setMovies(response);
         setLoading(false);
     }
 
@@ -21,11 +21,11 @@ function Home() {
             {movies.map((movie) => (
                 <Movie 
                     key = {movie.id}
-                    coverImg={movie.medium_cover_image}
+                    id = {movie.id}
+                    coverImg={movie.image}
                     title={movie.title}
-                    summary={movie.summary}
-                    genres={movie.genres}
-                    year={movie.year}
+                    summary={movie.descriptions}
+                    year={movie.release_date}
                 />
             ))}</div>}
      </div>
