@@ -22,7 +22,7 @@ function Home() {
                 <Movie 
                     key = {movie.id}
                     id = {movie.id}
-                    coverImg={movie.image}
+                    coverImg={movie.posterURL}
                     title={movie.title}
                     summary={movie.descriptions}
                     year={movie.release_date}
